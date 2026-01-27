@@ -33,13 +33,3 @@ export const update = catchError(async (req, res) => {
   if (result[0] === 0) return res.sendStatus(404);
   return res.json(result[1][0]);
 });
-
- export const setStudentsCourses = catchError(async (req, res) => {
-    const { id } = req.params; //ide del curso
-    const studentIds = req.body;
-    const course = await Actor.findByPk(id);
-    if (!course) return res.sendStatus(404);
-    await course.setStudents(studentIds); //ingresa los estudiantes
-    const students = await course.getStudents(); //regresa los estudiantees
-    return res.status(201).json(students);
- });
